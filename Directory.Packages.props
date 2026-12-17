@@ -5,15 +5,16 @@
   </PropertyGroup>
 
   <ItemGroup Label="Runtime">
-    <PackageVersion Include="System.IO.Pipelines" Version="10.0.15" />
+    <PackageVersion Include="System.IO.Pipelines" Version="10.0.16" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="System.Memory" Version="4.6.3" />
-    <PackageVersion Include="System.Threading.Channels" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
-    <PackageVersion Include="System.Diagnostics.DiagnosticSource" Version="10.0.15" />
+    <PackageVersion Include="System.Threading.Channels" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+    <PackageVersion Include="System.Diagnostics.DiagnosticSource" Version="10.0.16" />
     <PackageVersion Include="Pipelines.Sockets.Unofficial" Version="2.3.1" />
     <PackageVersion Include="WebSocketPipe" Version="0.9.0" />
   </ItemGroup>
@@ -33,12 +34,12 @@
   <ItemGroup Label="Test">
     <PackageVersion Include="TUnit" Version="1.85.0" />
     <PackageVersion Include="TUnit.Assertions" Version="1.85.0" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageVersion Include="SharpFuzz" Version="2.3.0" />
   </ItemGroup>
 

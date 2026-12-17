@@ -4,6 +4,15 @@ All notable changes to **Mqtt.Client** are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [SemVer](https://semver.org/) (post-1.0).
 
+## [1.1.8] — 2026-12-17
+
+### Fixed
+- Pin transitive System.Text.Json to 10.0.16 to address two high-severity .NET denial-of-service advisories.
+
+### Changed
+- Update .NET 10 runtime packages to 10.0.16, the pinned SDK to 10.0.405, and Microsoft.NET.Test.Sdk to 18.13.0.
+- Retain netstandard2.0, netstandard2.1, net8.0, net9.0, and net10.0 support.
+
 ## [1.1.7] — 2026-11-16
 
 ### Changed
@@ -185,7 +194,8 @@ stable 1.0 baseline, and the library follows [SemVer](https://semver.org/) from 
 [1.1.7]: https://github.com/marcschier/mqtt-client/releases/tag/v1.1.7
 [1.1.6]: https://github.com/marcschier/mqtt-client/releases/tag/v1.1.6
 [1.1.5]: https://github.com/marcschier/mqtt-client/releases/tag/v1.1.5
-[Unreleased]: https://github.com/marcschier/mqtt-client/compare/v1.1.7...HEAD
+[1.1.8]: https://github.com/marcschier/mqtt-client/releases/tag/v1.1.8
+[Unreleased]: https://github.com/marcschier/mqtt-client/compare/v1.1.8...HEAD
 [1.0.1]: https://github.com/marcschier/mqtt-client/releases/tag/v1.0.1
 [1.0.0]: https://github.com/marcschier/mqtt-client/releases/tag/v1.0.0
 [0.9.3]: https://github.com/marcschier/mqtt-client/releases/tag/v0.9.3
