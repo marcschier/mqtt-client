@@ -41,8 +41,8 @@ Read each `Ratio` next to its `Error`/`StdDev` columns. The end-to-end benchmark
 
 Run with:
 ```
-dotnet run -c Release --project tests/Mqtt.Client.Benchmarks -- --filter '*' --report
-dotnet run -c Release --project tests/Mqtt.Client.Benchmarks -- --filter '*' --full --report
+dotnet run -c Release -f net10.0 --project tests/Mqtt.Client.Benchmarks -- --filter '*' --report
+dotnet run -c Release -f net10.0 --project tests/Mqtt.Client.Benchmarks -- --filter '*' --full --report
 ```
 
 ## Mqtt.Client.Benchmarks.ConnectLatencyBenchmark-report-github

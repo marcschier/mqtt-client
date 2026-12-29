@@ -30,7 +30,9 @@ jobs:
 
       - uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Install Mosquitto (broker + C clients) and Paho C
         run: |
@@ -58,9 +60,12 @@ jobs:
           dotnet build tests/Mqtt.Client.Benchmarks/Mqtt.Client.Benchmarks.csproj -c Release
 
       - name: Run interop tests
-        run: >-
-          ./tests/Mqtt.Client.InteropTests/bin/Release/net10.0/Mqtt.Client.InteropTests
-          --no-ansi --no-progress
+        run: |
+          for tfm in net10.0 net11.0; do
+            echo "=== Running interop tests on $tfm ==="
+            "./tests/Mqtt.Client.InteropTests/bin/Release/$tfm/Mqtt.Client.InteropTests" \
+              --no-ansi --no-progress
+          done
 
       - name: Cross-language throughput harness
         run: >-

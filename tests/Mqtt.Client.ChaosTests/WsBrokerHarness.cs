@@ -75,7 +75,10 @@ public sealed class WsBrokerHarness : IChaosBroker
             .Build();
         await client.PublishAsync(message);
 
-        var completed = await Task.WhenAny(received.Task, Task.Delay(TimeSpan.FromSeconds(5)));
+        using var timeout = new CancellationTokenSource();
+        var completed = await Task.WhenAny(
+            received.Task, Task.Delay(TimeSpan.FromSeconds(5), timeout.Token));
+        await timeout.CancelAsync();
         await client.DisconnectAsync();
         return completed == received.Task && await received.Task;
     }

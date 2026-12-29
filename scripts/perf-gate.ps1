@@ -39,7 +39,7 @@ if (Test-Path $artifacts) { Remove-Item -Recurse -Force $artifacts }
 Write-Host '==> Running codec benchmarks...' -ForegroundColor Cyan
 Push-Location $benchProj
 try {
-    dotnet run -c Release --no-build -- `
+    dotnet run -c Release -f net10.0 --no-build -- `
         --filter '*EncodePublish*' '*DecodePublish*' '*EncodeSubscribe*' | Out-Null
 }
 finally { Pop-Location }

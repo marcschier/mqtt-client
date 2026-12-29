@@ -7,7 +7,7 @@ runs the unit + integration suites and merges results lives at
 
 ## `Mqtt.Client.UnitTests/` — TUnit, multi-TFM
 
-Fast, in-process tests on `net8.0` / `net9.0` / `net10.0`. **81 tests, ~76.6 % line
+Fast, in-process tests on `net8.0` / `net9.0` / `net10.0` / `net11.0`. **81 tests, ~76.6 % line
 / 58.3 % branch unit coverage** (combined with integration: **83.1 % / 65.2 %** —
 see [`docs/coverage.md`](../docs/coverage.md)).
 
@@ -29,17 +29,15 @@ dotnet test tests/Mqtt.Client.UnitTests
 ./tests/Mqtt.Client.UnitTests/bin/Debug/net10.0/Mqtt.Client.UnitTests.exe --no-ansi --no-progress
 ```
 
-In CI the unit suite is **also published with NativeAOT** (`net10.0`) and the native
-binary is run as a trim/AOT gate: any new trim or AOT warning fails the build, and the
-tests must pass when no JIT is available. `PublishAot` is scoped to `net10.0` in the
-csproj, so normal `net8.0`/`net9.0`/`net10.0` build+run is unaffected.
+In CI the unit suite is **also published with NativeAOT** (`net10.0` and `net11.0`).
+Any new trim or AOT warning fails the build, and the tests must pass without a JIT.
 
 ```bash
 dotnet publish tests/Mqtt.Client.UnitTests -c Release -f net10.0
 ./tests/Mqtt.Client.UnitTests/bin/Release/net10.0/<rid>/publish/Mqtt.Client.UnitTests --no-ansi --no-progress
 ```
 
-## `Mqtt.Client.IntegrationTests/` — TUnit, net10.0
+## `Mqtt.Client.IntegrationTests/` — TUnit, net10.0 and net11.0
 
 Spins up an in-process `MQTTnet.Server` on a random ephemeral port and exercises
 the full publish/subscribe path across QoS 0/1/2.
@@ -57,7 +55,7 @@ Uses an in-process MQTTnet broker for end-to-end runs (override with the
 `MQTT_BENCH_BROKER=host:port` env var).
 
 ```bash
-dotnet run -c Release --project tests/Mqtt.Client.Benchmarks -- --filter '*' --report
+dotnet run -c Release -f net10.0 --project tests/Mqtt.Client.Benchmarks -- --filter '*' --report
 # add --full for DefaultJob (slower, higher fidelity)
 ```
 
@@ -70,7 +68,7 @@ The `CrossLang/` folder adds a **cross-language throughput harness** (run with
 against a real Mosquitto broker, updating the **Cross-implementation throughput** section
 of [`docs/benchmarks.md`](../docs/benchmarks.md). It skips when Mosquitto is not installed.
 
-## `Mqtt.Client.InteropTests/` — TUnit, net10.0 (Mosquitto required)
+## `Mqtt.Client.InteropTests/` — TUnit, net10.0 and net11.0 (Mosquitto required)
 
 Cross-implementation interop against a **real Eclipse Mosquitto broker** (the C MQTT
 server) and the `mosquitto_pub` / `mosquitto_sub` C client tools: round-trips at QoS
@@ -127,7 +125,7 @@ bash tests/Mqtt.Client.FuzzTests/scripts/run-fuzz.sh codec-roundtrip 60
 The CI workflow `.github/workflows/fuzz.yml` is `workflow_dispatch`-only;
 `harness` and `max_total_time` are inputs.
 
-## `Mqtt.Client.ChaosTests/` — soak / chaos harness (net10.0 console)
+## `Mqtt.Client.ChaosTests/` — soak / chaos harness (net10.0 and net11.0)
 
 A standalone soak app: standard publisher/subscriber workers run through an
 in-process TCP chaos proxy in front of a real MQTTnet broker, while a seeded
@@ -139,7 +137,7 @@ Supports `tcp`, `tls`, and `ws` transports. See [`docs/chaos.md`](../docs/chaos.
 
 ```bash
 # 1-hour default; short reproducible local run shown here.
-dotnet run --project tests/Mqtt.Client.ChaosTests -c Release -- \
+dotnet run --project tests/Mqtt.Client.ChaosTests -c Release -f net11.0 -- \
   --duration 00:02:00 --transport tcp --seed 12345 --report ./chaos-report
 ```
 

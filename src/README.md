@@ -1,6 +1,6 @@
 # Source
 
-This is a single project, single NuGet (`Mqtt.Client`). Multi-TFM (`netstandard2.1`, `net8.0`, `net9.0`, `net10.0`); the `net10.0` build is `IsAotCompatible=true` and ships without a single trim/AOT warning.
+`Mqtt.Client` targets `netstandard2.0`, `netstandard2.1`, `net8.0`, `net9.0`, `net10.0`, and `net11.0`. The .NET 10 and .NET 11 builds enable trim and NativeAOT validation.
 
 Files are flat — there are no subfolders. This is intentional to show the simplicity as the public surface is small enough to scan in one screen.
 
