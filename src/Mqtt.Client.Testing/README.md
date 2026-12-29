@@ -3,7 +3,7 @@
 An **embeddable, in-process MQTT broker** for testing MQTT clients and applications.
 
 - **Pure managed** — no native binaries, no `mosquitto`/Docker, nothing to install.
-- **Every target framework** — `netstandard2.1`, `net8.0`, `net9.0`, `net10.0`.
+- **Every target framework** — `netstandard2.0`, `netstandard2.1`, `net8.0`, `net9.0`, `net10.0`, `net11.0`.
 - **Parallel-isolated** — each broker is an independent instance on its own ephemeral
   loopback port, so tests can run many brokers at once with no shared state.
 - **MQTT 3.1.1 + 5.0** — connect, subscribe (with `+`/`#` wildcards), publish at QoS 0/1/2,

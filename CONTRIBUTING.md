@@ -5,7 +5,7 @@ all welcome.
 
 ## Quick start
 
-You need the .NET 10 SDK (pinned in `global.json`). Older SDKs won't pick the right tooling.
+You need the .NET 11 SDK (pinned in `global.json`) and the corresponding runtimes to run tests on older targets.
 
 ```bash
 git clone https://github.com/marcschier/mqtt-client
@@ -24,11 +24,11 @@ Coverage and fuzzing use the versions pinned in `.config/dotnet-tools.json`; no 
 dotnet build tests/Mqtt.Client.UnitTests -c Release
 ./tests/Mqtt.Client.UnitTests/bin/Release/net10.0/Mqtt.Client.UnitTests   # 81+ tests
 
-# Integration tests (uses in-process MQTTnet broker, net10 only)
+# Integration tests (uses in-process MQTTnet broker; also runs on net11.0)
 ./tests/Mqtt.Client.IntegrationTests/bin/Release/net10.0/Mqtt.Client.IntegrationTests
 
-# NativeAOT gate (publishes the unit suite with PublishAot=true and runs the native binary)
-dotnet publish tests/Mqtt.Client.UnitTests -c Release -f net10.0
+# NativeAOT gate (repeat with -f net10.0 for the .NET 10 build)
+dotnet publish tests/Mqtt.Client.UnitTests -c Release -f net11.0
 ```
 
 ## Coverage
@@ -43,7 +43,7 @@ Outputs cobertura XML to `coverage/`. Bar: **unit ≥ 80 %, combined ≥ 80 %**;
 ## Benchmarks
 
 ```bash
-dotnet run -c Release --project tests/Mqtt.Client.Benchmarks -- --filter '*' --report
+dotnet run -c Release -f net10.0 --project tests/Mqtt.Client.Benchmarks -- --filter '*' --report
 # add --full for DefaultJob (slower, higher fidelity)
 ```
 
@@ -68,13 +68,13 @@ auto-replayed by `FuzzFindingsReproducerTests` on every unit-test run.
 - Roslynator rules at error severity (see `.editorconfig`); only RCS1140/1141/1142/1181/1194/1261
   are intentionally suppressed (see comments in `.editorconfig`).
 - `Meziantou.Analyzer`, `IDisposableAnalyzers`, .NET CA-rules all on; `IsAotCompatible=true`
-  enforced on `net10.0`.
+  enforced on `net10.0` and `net11.0`.
 
 ## Pull requests
 
 - Branch from `main`. Conventional-Commits-style commit subjects are nice but not required.
 - Run `dotnet build` and the unit suite before pushing.
-- For perf-sensitive changes, re-run `dotnet run --project tests/Mqtt.Client.Benchmarks`
+- For perf-sensitive changes, re-run `dotnet run -c Release -f net10.0 --project tests/Mqtt.Client.Benchmarks`
   and include the before/after in the PR description.
 - For changes that touch the public API, expect the PR to update `docs/conformance.md`
   and (post-v1.0) the public-API snapshot.

@@ -34,7 +34,9 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6.1.0
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: |
+            10.0.x
+            11.0.x
 
       - name: Build benchmarks
         run: dotnet build tests/Mqtt.Client.Benchmarks -c Release
@@ -47,7 +49,7 @@ jobs:
         run: |
           ARGS=(--filter "$FILTER" --report)
           if [ "$FULL" = "true" ]; then ARGS+=(--full); fi
-          dotnet run -c Release --no-build -- "${ARGS[@]}"
+          dotnet run -c Release -f net10.0 --no-build -- "${ARGS[@]}"
           shopt -s nullglob
           REPORTS=(BenchmarkDotNet.Artifacts/results/*-report-full.json)
           if [ "${#REPORTS[@]}" -eq 0 ]; then

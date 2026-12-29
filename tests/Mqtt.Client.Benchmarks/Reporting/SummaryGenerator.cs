@@ -66,9 +66,10 @@ public static class SummaryGenerator
         docs.AppendLine("Run with:");
         docs.AppendLine("```");
         docs.AppendLine(
-            "dotnet run -c Release --project tests/Mqtt.Client.Benchmarks -- --filter '*' --report");
+            "dotnet run -c Release -f net10.0 --project tests/Mqtt.Client.Benchmarks -- " +
+            "--filter '*' --report");
         docs.AppendLine(
-            "dotnet run -c Release --project tests/Mqtt.Client.Benchmarks -- " +
+            "dotnet run -c Release -f net10.0 --project tests/Mqtt.Client.Benchmarks -- " +
             "--filter '*' --full --report");
         docs.AppendLine("```");
         docs.AppendLine();

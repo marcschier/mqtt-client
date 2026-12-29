@@ -21,7 +21,7 @@
 param(
     [ValidateSet('test', 'bench', 'both')]
     [string]$Mode = 'both',
-    [string]$Image = 'mcr.microsoft.com/dotnet/sdk:10.0'
+    [string]$Image = 'mcr.microsoft.com/dotnet/sdk:11.0'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,7 +40,7 @@ cd /repo
 if [ "__RUN_TEST__" = "1" ]; then
   echo "=== interop tests ==="
   dotnet build tests/Mqtt.Client.InteropTests/Mqtt.Client.InteropTests.csproj -c Release -m:1
-  ./tests/Mqtt.Client.InteropTests/bin/Release/net10.0/Mqtt.Client.InteropTests \
+  ./tests/Mqtt.Client.InteropTests/bin/Release/net11.0/Mqtt.Client.InteropTests \
     --no-ansi --no-progress
 fi
 if [ "__RUN_BENCH__" = "1" ]; then
@@ -50,7 +50,7 @@ if [ "__RUN_BENCH__" = "1" ]; then
   export PAHO_PUB_BENCH=/tmp/paho_pub_bench
   echo "=== cross-language throughput harness ==="
   dotnet build tests/Mqtt.Client.Benchmarks/Mqtt.Client.Benchmarks.csproj -c Release -m:1
-  dotnet exec tests/Mqtt.Client.Benchmarks/bin/Release/net10.0/Mqtt.Client.Benchmarks.dll --crosslang
+  dotnet exec tests/Mqtt.Client.Benchmarks/bin/Release/net11.0/Mqtt.Client.Benchmarks.dll --crosslang
 fi
 '@
 

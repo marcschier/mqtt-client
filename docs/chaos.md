@@ -26,10 +26,10 @@ A run exits non‑zero on any violation and writes `chaos-metrics.csv` (the clie
 
 ```bash
 # Default: 1 hour, TCP, 4 workers, all faults, random seed.
-dotnet run --project tests/Mqtt.Client.ChaosTests -c Release
+dotnet run --project tests/Mqtt.Client.ChaosTests -c Release -f net11.0
 
 # A short local soak over TLS, reproducible by seed.
-dotnet run --project tests/Mqtt.Client.ChaosTests -c Release -- \
+dotnet run --project tests/Mqtt.Client.ChaosTests -c Release -f net11.0 -- \
   --duration 00:02:00 --transport tls --clients 3 --seed 12345 --report ./chaos-report
 ```
 
@@ -52,7 +52,7 @@ The harness prints `*** SEED=<n> ***` at startup and the failing run's artifacts
 
 ## CI
 
-`.github/workflows/chaos.yml` runs the full soak nightly (and on demand via *Run workflow*, where duration/transport/seed/clients/scenario are inputs), and a short ~3‑minute smoke per transport on pull requests that touch the client or the harness. All jobs fail on a violation and upload the CSV reports and console log as artifacts.
+`.github/workflows/chaos.yml` runs the full soak nightly and on demand, plus a short smoke test per transport on pull requests that touch the client or harness. Both run on .NET 10 and .NET 11. All jobs fail on a violation and upload the CSV reports and console log as artifacts.
 
 ## Observability
 
